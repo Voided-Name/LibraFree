@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}LibraFree{% endblock %}
+
+{% block breadcrumbs %} <a href="{% url 'library:index' %}">index</a>/{% endblock %}
+
+{% block content %}
+
+<h1>Latest Books added</h1>
+{% if latest_books_added %}
+<ul>
+    {% for book in latest_books_added %}
+        <li>
+            <a href="{% url 'library:book_detail' book.id %}">{{ book.title }}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No books are available.</p>
+{% endif %}
+{% endblock %}

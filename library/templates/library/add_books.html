@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}LibraFree{% endblock %}
+
+{% block breadcrumbs %} <a href="{% url 'library:index' %}">index</a>/<a href="{% url 'library:books' %}">books</a>{% endblock %}
+
+{% block content %}
+
+<h1>Add Book</h1>
+<form action="{% url 'library:add_book' %}" method="post" class="w-full">
+    {% csrf_token %}
+    <fieldset class="w-full max-w-full">
+    {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
+        <div>
+            <label>Title</label>
+            <input type="text">
+        </div>
+        <div>
+            <label>ISBN</label>
+            <input type="text">
+        </div>
+        <div>
+            <label>Description</label>
+            <textarea></textarea>
+        </div>
+        <div>
+            <label>Publication Date</label>
+            <input type="date">
+        </div>
+        <div x-data="{ mode: 'select'}">
+          <label>Author</label>
+          <input id="radio-existing" type="radio" value="select" x-model="mode">
+          <label for="radio-existing">Select from existings authors</label>
+          <input id="radio-new" type="radio" value="new" x-model="mode">
+          <label for="radio-new">Add new author</label>
+      
+          <div x-show="mode == 'new'">
+            <input type="text">
+          </div>
+
+          <div x-show="mode == 'select'">
+            {% if authors %}
+                <select id="author" name="select"> 
+                    {% for author in authors %}
+                    <option value="author.id">{{ author.author_name }}</option>
+                    {% endfor %}
+                </select>
+            {% endif %}
+          </div>
+        </div>
+    </fieldset>
+    <input type="submit" value="Add">
+</form>
+{% endblock %}

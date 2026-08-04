@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}LibraFree{% endblock %}
+
+{% block breadcrumbs %} <a href="{% url 'library:index' %}">index</a>/<a href="{% url 'library:authors' %}">authors</a>/{{ author.author_name }}{% endblock %}
+
+{% block content %}
+<h1>{{ author.author_name }}</h1>
+<ul>
+    {% for book in author.book_set.all %}
+        <li>
+            <a href="{% url 'library:book_detail' book.id %}">{{ book.title }}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

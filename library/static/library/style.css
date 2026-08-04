@@ -1,0 +1,6 @@
+html,
+body {
+  margin: 0;
+  margin-inline: clamp(5px, calc(-50px + 15vw), 300px);
+  margin-block: 20px;
+}
